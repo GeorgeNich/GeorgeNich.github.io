@@ -72,3 +72,90 @@
 .independent-copy strong {
   font-family: Manrope, sans-serif;
 }
+
+/* Shared Experience layout: role summary and contribution blocks. */
+.experience {
+  --experience-ink: #192e34;
+  --experience-muted: #45656c;
+  --experience-accent: #257b75;
+  --experience-line: #b0c8c6;
+  background: #dce8e5;
+  color: var(--experience-ink);
+}
+.experience .experience-entry {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  column-gap: 38px;
+  padding-block: 36px;
+}
+.experience .experience-entry + .experience-entry {
+  border-top: 1px solid var(--experience-line);
+}
+.experience .experience-entry:last-child { padding-bottom: 8px; }
+.experience .experience-summary,
+.experience .experience-contributions { min-width: 0; }
+.experience .experience-category {
+  margin: 0 0 13px;
+  font: 10.5px/1.75 var(--mono);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--experience-muted);
+}
+.experience .experience-company {
+  margin: 0;
+  font: 500 28px/1.2 Manrope, sans-serif;
+  letter-spacing: -1px;
+  color: var(--experience-ink);
+}
+.experience .experience-role {
+  margin: 9px 0 0;
+  font: 400 16px/1.45 'DM Sans', sans-serif;
+  color: var(--experience-accent);
+}
+.experience .experience-meta {
+  margin: 17px 0 0;
+  font: 11.5px/1.9 var(--mono);
+  color: var(--experience-muted);
+}
+.experience .experience-overview,
+.experience .experience-contribution > p {
+  font: 400 14px/1.75 'DM Sans', sans-serif;
+  color: var(--experience-muted);
+}
+.experience .experience-overview { margin: 22px 0 0; }
+.experience .experience-context {
+  margin: 16px 0 0;
+  font: 400 12px/1.8 'DM Sans', sans-serif;
+  color: var(--experience-muted);
+}
+.experience .experience-stack {
+  margin: 21px 0 0;
+  font: 11.5px/1.95 var(--mono);
+  color: var(--experience-muted);
+}
+.experience .experience-contribution + .experience-contribution {
+  border-top: 1px solid var(--experience-line);
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.experience .experience-contribution > h3 {
+  margin: 0 0 7px;
+  font: 500 15.5px/1.5 Manrope, sans-serif;
+  letter-spacing: -.3px;
+  color: var(--experience-ink);
+}
+.experience .experience-contribution > p { margin: 0; }
+.experience .experience-contribution > p.experience-note {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 600px) {
+  .experience .experience-entry {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 27px;
+    padding-block: 29px;
+  }
+  .experience .experience-overview { margin-top: 17px; }
+  .experience .experience-stack { margin-top: 14px; }
+}
