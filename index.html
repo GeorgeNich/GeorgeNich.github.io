@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c1219"><meta name="description" content="Melbourne-based full-stack developer building web applications, real-time systems, data pipelines and computer-vision services."><title>George Nicholson — Full-stack Developer</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:url" content="https://georgenich.github.io/"><meta property="og:title" content="George Nicholson — Full-stack Developer"><meta property="og:description" content="Melbourne-based full-stack developer building web applications, real-time systems, data pipelines and computer-vision services."><meta property="og:image" content="https://georgenich.github.io/assets/og-image.png?v=20261210"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="George Nicholson, full-stack developer portfolio"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=grapevyne-tabs-1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c1219"><meta name="description" content="Melbourne-based full-stack developer building web applications, real-time systems, data pipelines and computer-vision services."><title>George Nicholson — Full-stack Developer</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:url" content="https://georgenich.github.io/"><meta property="og:title" content="George Nicholson — Full-stack Developer"><meta property="og:description" content="Melbourne-based full-stack developer building web applications, real-time systems, data pipelines and computer-vision services."><meta property="og:image" content="https://georgenich.github.io/assets/og-image.png?v=20261210"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="George Nicholson, full-stack developer portfolio"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=gv-platform-2"></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="nav shell"><a href="#" class="wordmark" aria-label="George Nicholson home"><span class="nav-name">George Nicholson</span><span class="nav-role">Full-stack developer</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">+</span></button><nav id="main-nav" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#background">Education & skills</a><a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></nav></div><div class="scroll-progress" aria-hidden="true"></div></header>
 <main id="main">
@@ -9,17 +9,52 @@
 <li><a href="#clearlink">Clearlink · WebRTC video calling <span aria-hidden="true">↘</span></a><small>React, TypeScript, Node.js</small></li>
 </ul></dd></div></dl></div></div></section>
 <section class="selected shell" id="work"><div class="section-bar"><span class="label">01 / PROJECTS</span></div>
-<article class="melbourne project" id="melbourne" aria-labelledby="melbourne-title"><h2 id="melbourne-title" class="sr-only">Melbourne Traffic Simulator</h2><div class="project-visual"><div class="visual-panel" id="melbourne-preview" role="tabpanel" aria-labelledby="melbourne-tab-preview"><video id="traffic-replay" controls muted loop playsinline preload="none" poster="assets/melbourne-poster.jpg" aria-label="Animated preview of simulated Melbourne traffic"><source src="assets/melbourne.mp4" type="video/mp4">Your browser does not support video. The poster shows the Melbourne traffic simulation.</video><div class="image-shade"></div><div class="image-title"><div class="image-heading" aria-hidden="true">Melbourne<br>Traffic Simulator<span>.</span></div></div><div class="image-note label"><span class="signal"></span> SIMULATED TRAFFIC REPLAY</div></div><div class="visual-panel architecture-panel" id="melbourne-architecture" role="tabpanel" aria-labelledby="melbourne-tab-architecture" hidden><div class="label">FROM CITY DATA TO BROWSER REPLAY</div><ol class="pipeline"><li><span>SOURCE</span><strong>Open geography</strong><p>Roads, buildings and elevation.</p></li><li><span>PROCESS</span><strong>Python pipeline</strong><p>Prepare roads and buildings, record their sources and check the results.</p></li><li><span>SIMULATE</span><strong>SUMO</strong><p>Simulate traffic and save vehicle paths and road speeds.</p></li><li><span>EXPLORE</span><strong>Browser replay</strong><p>React, TypeScript, deck.gl and MapLibre.</p></li></ol><p>The browser replays precomputed simulation output.</p></div><div class="visual-toolbar"><div class="tabs" role="tablist" aria-label="Melbourne project views"><button id="melbourne-tab-preview" role="tab" aria-selected="true" aria-controls="melbourne-preview" data-panel="melbourne-preview">Replay</button><button id="melbourne-tab-architecture" role="tab" aria-selected="false" aria-controls="melbourne-architecture" tabindex="-1" data-panel="melbourne-architecture">Architecture</button></div><button class="replay-control" id="replay-control" aria-controls="traffic-replay" hidden>Play replay <span aria-hidden="true">▷</span></button><a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a></div></div><div class="project-description"><div><span class="label teal">CITY DATA & SIMULATION</span><h3>3D traffic simulation<br>of central Melbourne.</h3><div class="tags"><span>Python</span><span>SUMO</span><span>React</span><span>TypeScript</span><span>deck.gl</span><span>MapLibre</span></div></div><div><p>I built the full pipeline, from processing OpenStreetMap and City of Melbourne data to running the traffic simulation and replaying it in the browser.</p><p>The 15-minute demo shows simulated traffic on Melbourne’s real road network. In a separate experiment, I used traffic counts from 45 sites to test how closely the simulator could reproduce morning traffic.</p><p class="muted">3D bridges and tunnels, vehicle following, a seekable timeline and road-speed overlays.</p></div></div><div class="demo-summary"><div><span class="label">EXPLORE</span><strong>CBD, Southbank &amp; Docklands</strong><p>Real city geometry and road network.</p></div><div><span class="label">REPLAY</span><strong>15 minutes of traffic</strong><p>Seekable, with 1–30× playback.</p></div><div><span class="label">RUN LOCALLY</span><strong>Prepared data included</strong><p>Runs in the browser; no Python or SUMO required.</p></div></div><div class="engineering"><div><h4>Data provenance</h4><p>Every road and building height is tagged as measured, sourced or estimated.</p></div><div><h4>Rendering</h4><p>MapLibre and deck.gl share one WebGL context and depth buffer, so buildings correctly occlude traffic. Playback updates vehicle layers without re-rendering React each frame.</p></div><div><h4>Verification</h4><p>Contract tests keep data consistent across the pipeline, simulation and viewer; geometry diagnostics and Playwright tests cover vehicle paths and playback. In the public replay, 99.7% of sampled vehicle positions passed the road-alignment check.</p></div></div></article>
+<article class="melbourne project" id="melbourne" aria-labelledby="melbourne-title"><h2 id="melbourne-title" class="sr-only">Melbourne Traffic Simulator</h2><div class="project-visual"><div class="visual-panel" id="melbourne-preview" role="tabpanel" aria-labelledby="melbourne-tab-preview"><video id="traffic-replay" controls muted loop playsinline preload="none" poster="assets/melbourne-poster.jpg" aria-label="Animated preview of simulated Melbourne traffic"><source src="assets/melbourne.mp4" type="video/mp4">Your browser does not support video. The poster shows the Melbourne traffic simulation.</video><div class="image-shade"></div><div class="image-title"><div class="image-heading" aria-hidden="true">Melbourne<br>Traffic Simulator<span>.</span></div></div><div class="image-note label"><span class="signal"></span> SIMULATED TRAFFIC REPLAY</div></div><div class="visual-panel architecture-panel" id="melbourne-architecture" role="tabpanel" aria-labelledby="melbourne-tab-architecture" hidden><div class="label">FROM CITY DATA TO BROWSER REPLAY</div><ol class="pipeline"><li><span>SOURCE</span><strong>Open geography</strong><p>Roads, buildings and elevation.</p></li><li><span>PROCESS</span><strong>Python pipeline</strong><p>Prepare roads and buildings, record their sources and check the results.</p></li><li><span>SIMULATE</span><strong>SUMO</strong><p>Simulate traffic and save vehicle paths and road speeds.</p></li><li><span>EXPLORE</span><strong>Browser replay</strong><p>React, TypeScript, deck.gl and MapLibre.</p></li></ol><p>The browser replays precomputed simulation output.</p></div><div class="visual-toolbar"><div class="tabs" role="tablist" aria-label="Melbourne project views"><button id="melbourne-tab-preview" role="tab" aria-selected="true" aria-controls="melbourne-preview" data-panel="melbourne-preview">Replay</button><button id="melbourne-tab-architecture" role="tab" aria-selected="false" aria-controls="melbourne-architecture" tabindex="-1" data-panel="melbourne-architecture">Architecture</button></div><button class="replay-control" id="replay-control" aria-controls="traffic-replay" hidden>Play replay <span aria-hidden="true">▷</span></button><a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a></div></div>
+  <div class="project-description" id="melbourne-engineering">
+    <div>
+      <span class="label teal">TRANSPORT MODELLING</span>
+      <h3>Data processing, traffic simulation and 3D visualisation.</h3>
+      <div class="tags"><span>Python</span><span>SUMO</span><span>React</span><span>TypeScript</span><span>deck.gl</span><span>MapLibre</span></div>
+    </div>
+    <div>
+      <p>I separated traffic simulation from browser playback. My Python exporter converts SUMO output into timestamped 3D vehicle paths and road speeds.</p>
+      <p>The React and TypeScript viewer loads those files directly, so users can follow vehicles through central Melbourne, inspect tunnels and compare road speeds without running SUMO.</p>
+      <p>In a separate calibration experiment, I used observed traffic counts from 45 locations across Melbourne to evaluate how closely the simulation reproduced morning peak traffic.</p>
+    </div>
+  </div>
+  <div class="engineering">
+    <div>
+      <h4>Data engineering</h4>
+      <p>I built a Python pipeline that combines OpenStreetMap and City of Melbourne data, validates road and building geometry, and records the source of each height measurement or estimate.</p>
+      <a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator/tree/main/pipeline" target="_blank" rel="noreferrer">View Python pipeline <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>Traffic modelling</h4>
+      <p>I modelled lane access, turn restrictions and traffic signals in SUMO. Automated tests catch invalid junctions, such as a bridge connected to the street directly below it.</p>
+      <a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator/blob/main/tests/contracts/test_roads_net_grade_separation.py" target="_blank" rel="noreferrer">View junction tests <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>WebGL rendering</h4>
+      <p>I integrated MapLibre and deck.gl in a shared WebGL context. Vehicle animation runs independently of React’s render cycle, and the viewer stops requesting frames when the scene is idle.</p>
+      <a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator/blob/main/web/src/map/TwinMap.tsx" target="_blank" rel="noreferrer">View rendering code <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="project-validation">
+    <span class="label teal">VALIDATION</span>
+    <p>Contract tests check vehicle paths and timestamps. In the 15-minute replay, 99.7% of sampled vehicle positions fell within the modelled road surface.</p>
+    <a href="https://github.com/GeorgeNich/Melbourne-traffic-simulator/blob/main/docs/checkpoint.md#baseline-quality-measurements" target="_blank" rel="noreferrer">View test results <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
 <article class="grapevyne project" id="grapevyne" aria-labelledby="gv-title">
   <div class="project-visual">
     <div class="visual-panel gv-showcase" id="grapevyne-preview" role="tabpanel" aria-labelledby="gv-tab-preview">
       <div class="gv-intro">
         <span class="label teal">WINE MARKETPLACE</span>
         <h2 id="gv-title"><img src="assets/grapevyne/mark.png" alt="" width="232" height="300" loading="lazy"><span>GrapeVyne<span class="teal">.</span></span></h2>
-        <p>I built the admin and winery portals for a marketplace where customers can buy from several wineries in one checkout.</p>
+        <p>Wineries manage their catalogues, stock and orders. Customers can buy from several wineries in one purchase.</p>
         <a class="primary gv-play" href="assets/grapevyne/checkout.mp4?v=film-1">
           <svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path fill="currentColor" d="M2 1 14 8 2 15Z"/></svg>
-          Watch demo <span>0:43</span>
+          Watch checkout demo <span>0:43</span>
         </a>
       </div>
       <div class="gv-stage">
@@ -85,41 +120,77 @@
           </div>
         </figure>
       </div>
-      <p>I used PostgreSQL row locks to reserve the whole cart or none of it. In a test with two simultaneous checkouts for the last bottle, only one could reserve it.</p>
+      <p>The original Express application served the web portals and mobile API. In the rebuild, the Filament portals and checkout API share a Laravel backend and PostgreSQL database.</p>
     </div>
     <div class="visual-toolbar">
       <div class="tabs" role="tablist" aria-label="GrapeVyne project views">
         <button id="gv-tab-preview" role="tab" aria-selected="true" aria-controls="grapevyne-preview">Walkthrough</button>
         <button id="gv-tab-architecture" role="tab" aria-selected="false" aria-controls="grapevyne-architecture" tabindex="-1">Architecture</button>
       </div>
+      <a href="assets/grapevyne/dashboard.png" data-view>View screenshots (6) <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <div class="gv-details">
+  <div class="project-description" id="grapevyne-engineering">
     <div>
-      <h3>One checkout, two wineries<span class="teal">.</span></h3>
+      <span class="label teal">FULL-STACK DEVELOPMENT</span>
+      <h3>Multi-vendor marketplace architecture and development.</h3>
       <div class="tags"><span>PHP</span><span>Laravel</span><span>PostgreSQL</span><span>Filament</span></div>
     </div>
-    <p>I rebuilt the checkout API to calculate prices and delivery charges, reserve stock and create a separate order for each winery. I tested concurrent checkouts and transaction rollbacks before the demo release.</p>
+    <div>
+      <p>I designed and developed GrapeVyne’s admin and winery portals, backend services and native iOS and Android applications. The original platform ran on Node.js, Express and MySQL, deployed on AWS EC2.</p>
+      <p>I subsequently re-engineered the backend using Laravel and PostgreSQL, enabling multiple wineries to operate independently within a shared marketplace, each managing their own catalogue, inventory, promotions, staff and order fulfilment.</p>
+      <p>The demo uses fictional records and a simulated payment.</p>
+    </div>
   </div>
-  <div class="gv-steps" role="group" aria-label="Explore the demo order">
-    <a href="assets/grapevyne/inventory.png" data-alt="The winery catalogue lists 36 bottles of Mataro before the stock update.">
-      <span class="gv-step-name"><span>01</span>Inventory</span>
-      <span class="gv-caption">Saltgrass increases its stock of Mataro from 36 to 48 bottles.</span>
-    </a>
-    <a href="assets/grapevyne/api.png" data-alt="The API records a simulated payment and reduces Mataro from 48 to 45 bottles and Riesling from 190 to 187.">
-      <span class="gv-step-name"><span>02</span>Checkout API</span>
-      <span class="gv-caption">The server prices six bottles at $222 and adds $16 for delivery.</span>
-    </a>
-    <a href="assets/grapevyne/orders.png" data-alt="Two sub-orders under checkout GV-261215-0002, each with a separate fulfilment status.">
-      <span class="gv-step-name"><span>03</span>Order split</span>
-      <span class="gv-caption">The admin portal shows $142 for Saltgrass and $96 for Ochre Flat.</span>
-    </a>
-    <a href="assets/grapevyne/payout.png" data-alt="Saltgrass’s order includes $6.87 commission, a $2.52 card fee and a $0.66 transfer fee.">
-      <span class="gv-step-name"><span>04</span>Winery payout</span>
-      <span class="gv-caption">After $10.05 in fees, Saltgrass has a pending payout of $131.95.</span>
-    </a>
+  <div class="engineering">
+    <div>
+      <h4>Database security and tenant isolation</h4>
+      <p>I implemented PostgreSQL row-level security to isolate each winery’s private data at the database level. Even if an attacker compromises a supplier account, queries made under that account’s permissions remain restricted to its own winery’s records.</p>
+      <a href="assets/grapevyne/dashboard.png" data-view>View winery dashboard <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>Wine discovery and recommendation algorithms</h4>
+      <p>I developed custom APIs and a weighted recommendation algorithm using structured wine profiles encompassing body, sweetness, acidity, tannin and 58 distinct aromas across 11 flavour families. The system ranks wines against customer taste preferences, incorporates food pairing and budget constraints, and applies Bayesian weighting to customer ratings to account for differences in review volume.</p>
+      <a href="assets/grapevyne/inventory.png" data-view>View wine catalogue <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>Multi-winery payment splitting</h4>
+      <p>I designed a payment allocation system that distributes a single customer payment across multiple wineries, proportionally allocates processing fees and calculates individual payouts. Each winery’s settlement is handled independently, allowing individual orders to be placed on hold without delaying others.</p>
+      <button type="button" class="gv-trace" aria-expanded="false" aria-controls="gv-payment" hidden>Trace the $238 payment <span aria-hidden="true">+</span></button>
+    </div>
   </div>
-  <p class="gv-note">Demo uses fictional data and a simulated payment.</p>
+  <section id="gv-payment" class="gv-payment" aria-labelledby="gv-payment-title">
+    <div class="gv-allocation">
+      <span class="label teal">SIMULATED PAYMENT</span>
+      <h4 id="gv-payment-title">$238.00</h4>
+      <p>Six bottles across two wineries. The API reserves the entire cart in one transaction and records separate orders against the same payment.</p>
+      <div class="gv-bar" aria-hidden="true"></div>
+      <table>
+        <caption class="sr-only">Gross orders and each winery’s share of the processing fee</caption>
+        <thead><tr><th scope="col">Winery</th><th scope="col">Order</th><th scope="col">Card fee</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Saltgrass</th><td>$142.00</td><td>$2.52</td></tr>
+          <tr><th scope="row">Ochre Flat</th><td>$96.00</td><td>$1.71</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>$238.00</td><td>$4.23</td></tr></tfoot>
+      </table>
+      <a href="assets/grapevyne/orders.png" data-view>View split orders <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="gv-settlement">
+      <h5>Allocating fees to the cent</h5>
+      <p>The backend divides the card fee in proportion to each order’s value. It works in whole cents and applies any rounding difference to the largest order so the shares always add up.</p>
+      <h5>Calculating the winery’s share</h5>
+      <p>Saltgrass’s $142 includes $16 for delivery. The platform excludes delivery from commission. After $6.87 commission, $2.52 in card fees and a $0.66 transfer fee, <strong>$131.95 is pending for Saltgrass.</strong></p>
+      <h5>Preventing duplicate payouts</h5>
+      <p>A PostgreSQL advisory lock allows only one payout run at a time. If two runs start together, the second waits and skips orders the first has already paid.</p>
+      <a href="assets/grapevyne/payout.png" data-view>View Saltgrass payout <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <div class="project-validation">
+    <span class="label teal">VALIDATION</span>
+    <p>I tested transaction rollbacks, cross-winery data isolation and concurrent checkout scenarios, including competing stock reservations, duplicate payment notifications and overlapping payout runs.</p>
+    <a href="assets/grapevyne/api.png" data-view>View demo API output <span aria-hidden="true">↗</span></a>
+  </div>
   <dialog class="gv-dialog" aria-labelledby="gv-media-title">
     <div class="gv-tools">
       <span id="gv-media-title"></span>
@@ -198,4 +269,4 @@
 </section>
 <section class="background shell" id="background"><div class="section-bar"><span class="label">03 / EDUCATION & SKILLS</span></div><div class="background-grid"><div><h2>Education &amp;<br>skills<span>.</span></h2><div class="education"><div><span class="label teal">EDUCATION</span><h3>Bachelor of Computer Science</h3><p>Deakin University · completed September 2025</p><p>High Distinctions in IT Placements, Professional Practice and IT Innovation; IoT capstone (High Distinction)</p><p>Diploma of Computing · Deakin College</p></div></div><div class="crown-experience"><span class="label teal">PRIOR EXPERIENCE</span><h3>Table Games Croupier &amp; Player Welfare Officer · Crown Melbourne</h3><p>April 2018 — April 2026 · Eight years</p><p>Dealt high-volume table games in line with house procedures and government regulations. Applied anti-money-laundering controls to high-value transactions and reconciled 150+ cash and chip transactions per shift with zero discrepancies. De-escalated customer disputes and, as an appointed Player Welfare Officer, identified and escalated welfare concerns through formal channels.</p></div></div><div class="toolkit"><div><span class="label teal">LANGUAGES</span><p>Python · TypeScript · JavaScript · C# · C++ · PHP</p></div><div><span class="label teal">APPLICATIONS, APIS & DATABASES</span><p>React · Node.js · Express · Laravel · FastAPI<br>WebRTC · WebSockets · MySQL · PostgreSQL</p></div><div><span class="label teal">MACHINE LEARNING, DATA & SIMULATION</span><p>PyTorch · scikit-learn · YOLOv8 · OpenCV<br>pandas · NumPy · SUMO · deck.gl · MapLibre</p></div><div><span class="label teal">INFRASTRUCTURE & TESTING</span><p>Git · Docker · AWS EC2 · Linux<br>Playwright · pytest</p></div><div><span class="label teal">PARALLEL COMPUTING</span><p>PThreads · OpenMP · MPI · OpenCL</p></div></div></div><div class="foundations"><div><span class="label">UNIVERSITY WORK</span><p>Selected coursework<br>repositories.</p></div><div class="foundation-links"><a href="https://github.com/GeorgeNich/SIT315-Concurrent-Distributed-Programming" target="_blank" rel="noreferrer"><span>SYSTEMS</span><strong>Concurrent & distributed programming</strong><i>↗</i></a><a href="https://github.com/GeorgeNich/SIT320-Advanced-Algorithms" target="_blank" rel="noreferrer"><span>ALGORITHMS</span><strong>Graphs, balanced trees & dynamic programming</strong><i>↗</i></a><a href="https://github.com/GeorgeNich/SIT307-Data-Mining-and-Machine-Learning" target="_blank" rel="noreferrer"><span>MACHINE LEARNING</span><strong>Data preparation, models & validation</strong><i>↗</i></a><a href="https://github.com/GeorgeNich/SIT210-Embedded-Systems-Development" target="_blank" rel="noreferrer"><span>EMBEDDED SYSTEMS</span><strong>IoT, sensors, Raspberry Pi & cloud communication</strong><i>↗</i></a><a href="https://github.com/GeorgeNich?tab=repositories" target="_blank" rel="noreferrer"><span>GITHUB</span><strong>All repositories</strong><i>↗</i></a></div></div></section>
 <section class="contact shell" id="contact"><div class="contact-meta"><span class="label">04 / CONTACT</span></div><h2><a class="contact-title" href="mailto:george.nicholson1998@gmail.com">Get in<br>touch<span>↗</span></a></h2><div class="contact-bottom"><p>Based in Melbourne. Get in touch to discuss opportunities.</p><div><a class="primary contact-email" href="mailto:george.nicholson1998@gmail.com">Email me <span aria-hidden="true">↗</span></a><p class="contact-address"><span>george.nicholson1998@gmail.com</span><button id="copy-email" aria-label="Copy email address">Copy <span>⧉</span></button></p><span id="copy-status" role="status" aria-live="polite"></span></div></div></section>
-</main><footer class="shell"><a href="#" class="footer-name">George Nicholson</a><span>© <span id="year">2026</span> · MELBOURNE, AUSTRALIA</span><div><a href="https://github.com/GeorgeNich" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/georgenicholson1998/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="#">Back to top ↑</a></div></footer><script src="script.js?v=grapevyne-tabs-1"></script></body></html>
+</main><footer class="shell"><a href="#" class="footer-name">George Nicholson</a><span>© <span id="year">2026</span> · MELBOURNE, AUSTRALIA</span><div><a href="https://github.com/GeorgeNich" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/georgenicholson1998/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="#">Back to top ↑</a></div></footer><script src="script.js?v=gv-platform-2"></script></body></html>

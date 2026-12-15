@@ -151,20 +151,27 @@ if (viewer.showModal) {
   const fullSize = viewer.querySelector('a');
   const title = viewer.querySelector('#gv-media-title');
   const browse = viewer.querySelector('.gv-browse');
-  const steps = [...grapevyne.querySelectorAll('.gv-steps a')];
+  const steps = [
+    ['dashboard', 'Winery dashboard', 'The winery dashboard shows orders awaiting action and the next payout date.'],
+    ['inventory', 'Wine catalogue', 'Winery staff manage wine listings, prices, stock levels and publication status.'],
+    ['fulfilment', 'Fulfilment', 'The winery can accept orders, arrange dispatch and manage collections.'],
+    ['api', 'Checkout API', 'The API records one simulated payment and deducts three bottles from each winery’s stock.'],
+    ['orders', 'Order split', 'The admin portal shows two orders under checkout GV-261215-0002, each with its own fulfilment status.'],
+    ['payout', 'Winery payout', 'Saltgrass has $131.95 pending after commission, card and transfer fees.']
+  ].map(([file, name, caption]) => ({ href: new URL('assets/grapevyne/' + file + '.png', document.baseURI).href, name, caption }));
   const play = grapevyne.querySelector('.gv-play');
   let index = 0;
 
   function showStep(next) {
     index = (next + steps.length) % steps.length;
     const step = steps[index];
-    title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.querySelector('.gv-step-name').lastChild.textContent;
+    title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.name;
     still.src = fullSize.href = step.href;
-    still.alt = step.dataset.alt;
-    browse.querySelector('p').textContent = step.querySelector('.gv-caption').textContent;
+    still.alt = step.caption;
+    browse.querySelector('p').textContent = step.caption;
   }
 
-  for (const link of [play, ...steps, ...grapevyne.querySelectorAll('.gv-stage a')]) {
+  for (const link of [play, ...grapevyne.querySelectorAll('a[data-view], .gv-stage a')]) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -205,3 +212,27 @@ if (!reducedMotion.matches) {
   }, { threshold: 0.25 });
   grapevyne.querySelectorAll('.gv-system').forEach(figure => diagrams.observe(figure));
 }
+
+// Keep the full payment example readable without JavaScript.
+const trace = grapevyne.querySelector('.gv-trace');
+const payment = document.getElementById(trace.getAttribute('aria-controls'));
+function showPayment(open) {
+  payment.hidden = !open;
+  trace.setAttribute('aria-expanded', String(open));
+}
+showPayment(location.hash === '#gv-payment');
+trace.hidden = false;
+addEventListener('hashchange', () => {
+  if (location.hash !== '#gv-payment') return;
+  showPayment(true);
+  payment.scrollIntoView({ block: 'start', behavior: 'instant' });
+});
+trace.addEventListener('click', () => {
+  showPayment(payment.hidden);
+  if (payment.hidden && location.hash === '#gv-payment') {
+    history.replaceState(null, '', '#grapevyne-engineering');
+  }
+  if (!payment.hidden && payment.getBoundingClientRect().bottom > innerHeight) {
+    trace.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+});
