@@ -1,4 +1,3 @@
-const email = 'george.nicholson1998@gmail.com';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const video = document.getElementById('traffic-replay');
 const replayControl = document.getElementById('replay-control');
@@ -47,6 +46,12 @@ function selectTab(tab, interactive = true) {
     item.tabIndex = selected ? 0 : -1;
     document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
   });
+  if (group.closest('#clearlink')) {
+    if (interactive && location.hash === '#clearlink-architecture' && tab.dataset.panel === 'clearlink-preview') {
+      history.replaceState(null, '', '#clearlink');
+    }
+    return;
+  }
   if (group.closest('#grapevyne')) {
     if (!interactive) return;
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
@@ -76,6 +81,116 @@ document.querySelectorAll('[role="tab"]').forEach(tab => {
   });
 });
 
+function openClearlinkView() {
+  if (location.hash === '#clearlink-architecture') selectTab(document.getElementById('clearlink-tab-architecture'), false);
+  if (location.hash === '#clearlink') selectTab(document.getElementById('clearlink-tab-preview'), false);
+}
+openClearlinkView();
+addEventListener('hashchange', openClearlinkView);
+
+// Clearlink room membership and direct media paths.
+(() => {
+  const root = document.querySelector('#clearlink-architecture .mesh');
+  const buttons = root.querySelectorAll('.mesh-sizes button');
+  const totalLabel = root.querySelector('.mesh-total');
+  // Both diagrams represent the same people in one call.
+  const positions = {
+    2: [
+      [38, 116],
+      [282, 116],
+    ],
+    3: [
+      [160, 31],
+      [41, 199],
+      [279, 199],
+    ],
+    4: [
+      [43, 33],
+      [277, 33],
+      [43, 199],
+      [277, 199],
+    ],
+    5: [
+      [160, 29],
+      [35, 94],
+      [285, 94],
+      [81, 201],
+      [239, 201],
+    ],
+  };
+  const browser = ([x, y], i) => `<g transform="translate(${x} ${y})">
+    <rect class="mesh-browser" x="-30" y="-24" width="60" height="48" rx="4"/>
+    <path d="M-30 -12H30" stroke="#65849c"/>
+    <g class="mesh-dots"><circle cx="-23" cy="-18" r="1.6"/><circle cx="-17" cy="-18" r="1.6"/><circle cx="-11" cy="-18" r="1.6"/></g>
+    <text y="6" dy=".35em">${String.fromCharCode(65 + i)}</text>
+  </g>`;
+  const server = (x, y) => `<g class="mesh-server" transform="translate(${x} ${y})">
+    <rect x="-50" y="-20" width="100" height="40" rx="4" fill="#203554" stroke="#99baf3" stroke-width="1.3"/>
+    <g fill="none" stroke="#accbff" stroke-width="1.5">
+      <rect x="-39" y="-8" width="17" height="6.5" rx="1.5"/><rect x="-39" y="1.5" width="17" height="6.5" rx="1.5"/>
+      <path d="M-36 -4.75h2.5 M-36 4.75h2.5"/>
+    </g>
+    <text x="13" dy=".35em">Node.js</text>
+  </g>`;
+  const signal = ([x, y], [cx, cy]) => `<path d="M${x} ${y} L${cx} ${cy}" class="mesh-edge"/>`;
+  // Stop each bidirectional arrow just outside the browser frame.
+  function direct([x, y], [u, v]) {
+    const dx = u - x,
+      dy = v - y,
+      length = Math.hypot(dx, dy);
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    const edge = Math.min(30 / Math.abs(dx), 24 / Math.abs(dy)) * length + 5;
+    const end = length - edge;
+    return `<path class="mesh-edge" transform="translate(${x} ${y}) rotate(${angle})"
+      d="M${edge} 0H${end} M${edge + 6} -4 l-6 4 6 4 M${end - 6} -4 l6 4 -6 4"/>`;
+  }
+  // A is an ordinary peer. Route the two corner-to-corner links around it.
+  function mediaView(peers) {
+    if (peers.length !== 5) {
+      const links = peers.flatMap((a, i) => peers.slice(i + 1).map((b) => direct(a, b)));
+      return links.join('') + peers.map(browser).join('');
+    }
+    const centre = [160, 116];
+    const corners = [
+      [39, 31],
+      [281, 31],
+      [39, 201],
+      [281, 201],
+    ];
+    const perimeter = [
+      [0, 1],
+      [1, 3],
+      [3, 2],
+      [2, 0],
+    ]
+      .map(([i, j]) => direct(corners[i], corners[j]))
+      .join('');
+    const diagonal =
+      '<path class="mesh-edge" d="M74 43 C166 53 235 46 262 171 M79 39.5 74 43 79 47.5 M257 166 262 171 265 165"/>';
+    const outer =
+      '<g class="mesh-other">' +
+      perimeter +
+      diagonal +
+      '<g transform="translate(0 232) scale(1 -1)">' +
+      diagonal +
+      '</g></g>';
+    const spokes = corners.map((point) => direct(centre, point)).join('');
+    return outer + spokes + [centre, ...corners].map(browser).join('');
+  }
+  function draw(count) {
+    const peers = positions[count];
+    const hub = [160, count === 3 ? 125 : 116];
+    root.querySelector('.mesh-signal svg').innerHTML =
+      peers.map((p) => signal(p, hub)).join('') + server(...hub) + peers.map(browser).join('');
+    root.querySelector('.mesh-media svg').innerHTML = mediaView(peers);
+    const total = (count * (count - 1)) / 2;
+    totalLabel.innerHTML = `<strong>${total} direct connection${total === 1 ? '' : 's'}</strong> ${count - 1} per browser`;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', Number(b.value) === count));
+  }
+  buttons.forEach((button) => button.addEventListener('click', () => draw(Number(button.value))));
+  draw(Number(root.querySelector('[aria-pressed=true]').value));
+})();
+
 const menu = document.getElementById('main-nav');
 const menuToggle = document.querySelector('.menu-toggle');
 menuToggle.hidden = false;
@@ -100,18 +215,30 @@ document.addEventListener('click', event => {
 });
 matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 
+const address = document.getElementById('email-address');
+const copyEmail = document.getElementById('copy-email');
+const copyLabel = copyEmail.querySelector('span');
+const copyStatus = document.getElementById('copy-status');
 let copyReset;
-document.getElementById('copy-email').addEventListener('click', async () => {
-  const status = document.getElementById('copy-status');
+copyEmail.hidden = false;
+copyEmail.addEventListener('click', async () => {
   clearTimeout(copyReset);
   try {
-    await navigator.clipboard.writeText(email);
-    status.textContent = 'Email copied';
-    copyReset = setTimeout(() => { status.textContent = ''; }, 4000);
+    await navigator.clipboard.writeText(address.textContent);
+    copyLabel.textContent = 'Copied';
+    copyStatus.classList.add('sr-only');
+    copyStatus.textContent = 'Email address copied';
   } catch {
-    status.textContent = 'Select the email address above to copy it.';
+    copyLabel.textContent = 'Copy';
+    copyStatus.classList.remove('sr-only');
+    copyStatus.textContent = 'Select the address above to copy it manually.';
   }
+  copyReset = setTimeout(() => {
+    copyLabel.textContent = 'Copy';
+    copyStatus.textContent = '';
+  }, 4000);
 });
+
 let scheduled = false;
 function updateScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
@@ -120,6 +247,8 @@ function updateScroll() {
   ['work', 'experience', 'background', 'contact'].forEach(id => {
     if (document.getElementById(id).getBoundingClientRect().top <= 170) active = id;
   });
+  // On tall screens the contact section cannot scroll up to the header.
+  if (max > 0 && scrollY >= max - 2) active = 'contact';
   document.querySelectorAll('nav a').forEach(link => {
     const current = link.getAttribute('href') === `#${active}`;
     link.classList.toggle('active', current);
@@ -143,61 +272,44 @@ function openGrapeVyneView() {
 openGrapeVyneView();
 addEventListener('hashchange', openGrapeVyneView);
 
-// The walkthrough and screenshots also work as direct links without a dialog.
+// Every image opens in context, with a direct link if dialogs are unavailable.
 const viewer = grapevyne.querySelector('dialog');
 if (viewer.showModal) {
   const film = viewer.querySelector('video');
   const still = viewer.querySelector('img');
   const fullSize = viewer.querySelector('a');
   const title = viewer.querySelector('#gv-media-title');
-  const browse = viewer.querySelector('.gv-browse');
-  const steps = [
-    ['dashboard', 'Winery dashboard', 'The winery dashboard shows orders awaiting action and the next payout date.'],
-    ['inventory', 'Wine catalogue', 'Winery staff manage wine listings, prices, stock levels and publication status.'],
-    ['fulfilment', 'Fulfilment', 'The winery can accept orders, arrange dispatch and manage collections.'],
-    ['api', 'Checkout API', 'The API records one simulated payment and deducts three bottles from each winery’s stock.'],
-    ['orders', 'Order split', 'The admin portal shows two orders under checkout GV-261215-0002, each with its own fulfilment status.'],
-    ['payout', 'Winery payout', 'Saltgrass has $131.95 pending after commission, card and transfer fees.']
-  ].map(([file, name, caption]) => ({ href: new URL('assets/grapevyne/' + file + '.png', document.baseURI).href, name, caption }));
   const play = grapevyne.querySelector('.gv-play');
-  let index = 0;
+  const screens = new Map([...grapevyne.querySelectorAll('a[data-view]')].map(link => [link.href, link.dataset]));
 
-  function showStep(next) {
-    index = (next + steps.length) % steps.length;
-    const step = steps[index];
-    title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.name;
-    still.src = fullSize.href = step.href;
-    still.alt = step.caption;
-    browse.querySelector('p').textContent = step.caption;
-  }
-
-  for (const link of [play, ...grapevyne.querySelectorAll('a[data-view], .gv-stage a')]) {
+  for (const link of grapevyne.querySelectorAll('.gv-play, a[data-view], .gv-stage a')) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
       const demo = link === play;
+      const screen = screens.get(link.href);
+      if (!demo && !screen) return;
+      event.preventDefault();
       film.hidden = !demo;
-      still.hidden = fullSize.hidden = browse.hidden = demo;
-      if (demo) title.textContent = 'GrapeVyne · Checkout demo';
-      else showStep(steps.findIndex(step => step.href === link.href));
+      still.hidden = fullSize.hidden = demo;
+      title.textContent = demo ? 'GrapeVyne · Checkout demo' : screen.view;
+      if (!demo) {
+        still.src = fullSize.href = link.href;
+        still.alt = screen.alt;
+      }
       viewer.showModal();
       if (demo) film.play().catch(() => { /* Native controls allow manual playback. */ });
     });
   }
-  browse.querySelector('button:first-child').addEventListener('click', () => showStep(index - 1));
-  browse.querySelector('button:last-child').addEventListener('click', () => showStep(index + 1));
-  viewer.addEventListener('keydown', event => {
-    if (browse.hidden) return;
-    if (event.key === 'ArrowLeft') showStep(index - 1);
-    if (event.key === 'ArrowRight') showStep(index + 1);
-  });
-  viewer.querySelector('.gv-tools button').addEventListener('click', () => viewer.close());
+  viewer.querySelector('button').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener('close', () => {
     film.pause();
     if (film.readyState) film.currentTime = 0;
+  });
+  addEventListener('hashchange', () => {
+    if (viewer.open) viewer.close();
   });
 }
 
@@ -212,27 +324,3 @@ if (!reducedMotion.matches) {
   }, { threshold: 0.25 });
   grapevyne.querySelectorAll('.gv-system').forEach(figure => diagrams.observe(figure));
 }
-
-// Keep the full payment example readable without JavaScript.
-const trace = grapevyne.querySelector('.gv-trace');
-const payment = document.getElementById(trace.getAttribute('aria-controls'));
-function showPayment(open) {
-  payment.hidden = !open;
-  trace.setAttribute('aria-expanded', String(open));
-}
-showPayment(location.hash === '#gv-payment');
-trace.hidden = false;
-addEventListener('hashchange', () => {
-  if (location.hash !== '#gv-payment') return;
-  showPayment(true);
-  payment.scrollIntoView({ block: 'start', behavior: 'instant' });
-});
-trace.addEventListener('click', () => {
-  showPayment(payment.hidden);
-  if (payment.hidden && location.hash === '#gv-payment') {
-    history.replaceState(null, '', '#grapevyne-engineering');
-  }
-  if (!payment.hidden && payment.getBoundingClientRect().bottom > innerHeight) {
-    trace.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  }
-});
