@@ -113,13 +113,15 @@
       <a href="assets/grapevyne/staff-permissions.png" data-view="Staff permissions" data-alt="A winery manager can grant staff permission to issue refunds without allowing stock changes.">View staff permissions <span aria-hidden="true">↗</span></a>
     </div>
     <div>
-      <h4>Wine discovery and recommendations</h4>
-      <p>I built custom APIs for wine search. My recommendation algorithm uses each wine’s flavour profile to suggest bottles that suit a customer’s taste, meal and budget.</p>
+      <h4>Wine search and recommendations</h4>
+      <p>I built custom search APIs that filter wines by budget, food pairing and delivery area. My recommendation engine scores each flavour profile against the customer’s preferred body and aromas.</p>
+      <p>I used Bayesian averaging so one five-star review carries less weight than dozens of strong reviews.</p>
       <a href="assets/grapevyne/inventory.png" data-view="Wine catalogue" data-alt="The winery portal lists each wine’s style, price, available stock and publication status.">View wine catalogue <span aria-hidden="true">↗</span></a>
     </div>
     <div id="gv-payment">
       <h4>Multi-winery payment splitting</h4>
-      <p>I designed the backend to split one customer payment into separate winery payouts. Putting one winery’s order on hold doesn’t delay payment to the others.</p>
+      <p>I designed the backend to split a single customer payment across wineries, allocate processing fees proportionally and record each winery’s share in a ledger.</p>
+      <p>A hold on one order doesn’t delay other wineries’ payouts. For refunds issued after settlement, the system can reverse the transfer or recover the amount from that winery’s next payout.</p>
       <a href="assets/grapevyne/orders.png" data-view="Winery orders" data-alt="One $238 checkout created a $142 order for Saltgrass Vineyards and a $96 order for Ochre Flat Wines.">View both winery orders <span aria-hidden="true">↗</span></a>
     </div>
   </div>
