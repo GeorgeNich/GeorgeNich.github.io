@@ -39,7 +39,7 @@ reducedMotion.addEventListener('change', event => {
 });
 document.addEventListener('visibilitychange', syncReplay);
 
-function selectTab(tab) {
+function selectTab(tab, interactive = true) {
   const group = tab.closest('[role="tablist"]');
   group.querySelectorAll('[role="tab"]').forEach(item => {
     const selected = item === tab;
@@ -47,6 +47,19 @@ function selectTab(tab) {
     item.tabIndex = selected ? 0 : -1;
     document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
   });
+  if (group.closest('#grapevyne')) {
+    if (!interactive) return;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if (location.hash === '#grapevyne-architecture' && panel.id === 'grapevyne-preview') {
+      history.replaceState(null, '', '#grapevyne');
+    }
+    // The tabs sit below the content. Keep the start of the new view in sight.
+    const top = panel.getBoundingClientRect().top;
+    if (top < document.querySelector('header').offsetHeight || group.getBoundingClientRect().bottom > innerHeight) {
+      panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    return;
+  }
   replayControl.hidden = document.getElementById('melbourne-preview').hidden;
   syncReplay();
 }
@@ -120,3 +133,75 @@ addEventListener('scroll', () => {
 }, {passive:true});
 addEventListener('resize', updateScroll);
 updateScroll();
+
+const grapevyne = document.getElementById('grapevyne');
+const architectureTab = document.getElementById('gv-tab-architecture');
+function openGrapeVyneView() {
+  if (location.hash === '#grapevyne-architecture') selectTab(architectureTab, false);
+  if (location.hash === '#grapevyne') selectTab(document.getElementById('gv-tab-preview'), false);
+}
+openGrapeVyneView();
+addEventListener('hashchange', openGrapeVyneView);
+
+// The walkthrough and screenshots also work as direct links without a dialog.
+const viewer = grapevyne.querySelector('dialog');
+if (viewer.showModal) {
+  const film = viewer.querySelector('video');
+  const still = viewer.querySelector('img');
+  const fullSize = viewer.querySelector('a');
+  const title = viewer.querySelector('#gv-media-title');
+  const browse = viewer.querySelector('.gv-browse');
+  const steps = [...grapevyne.querySelectorAll('.gv-steps a')];
+  const play = grapevyne.querySelector('.gv-play');
+  let index = 0;
+
+  function showStep(next) {
+    index = (next + steps.length) % steps.length;
+    const step = steps[index];
+    title.textContent = (index + 1) + ' / ' + steps.length + ' · ' + step.querySelector('.gv-step-name').lastChild.textContent;
+    still.src = fullSize.href = step.href;
+    still.alt = step.dataset.alt;
+    browse.querySelector('p').textContent = step.querySelector('.gv-caption').textContent;
+  }
+
+  for (const link of [play, ...steps, ...grapevyne.querySelectorAll('.gv-stage a')]) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const demo = link === play;
+      film.hidden = !demo;
+      still.hidden = fullSize.hidden = browse.hidden = demo;
+      if (demo) title.textContent = 'GrapeVyne · Checkout demo';
+      else showStep(steps.findIndex(step => step.href === link.href));
+      viewer.showModal();
+      if (demo) film.play().catch(() => { /* Native controls allow manual playback. */ });
+    });
+  }
+  browse.querySelector('button:first-child').addEventListener('click', () => showStep(index - 1));
+  browse.querySelector('button:last-child').addEventListener('click', () => showStep(index + 1));
+  viewer.addEventListener('keydown', event => {
+    if (browse.hidden) return;
+    if (event.key === 'ArrowLeft') showStep(index - 1);
+    if (event.key === 'ArrowRight') showStep(index + 1);
+  });
+  viewer.querySelector('.gv-tools button').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    film.pause();
+    if (film.readyState) film.currentTime = 0;
+  });
+}
+
+// Reveal each diagram once, including when the comparison stacks on mobile.
+if (!reducedMotion.matches) {
+  const diagrams = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      diagrams.unobserve(entry.target);
+    }
+  }, { threshold: 0.25 });
+  grapevyne.querySelectorAll('.gv-system').forEach(figure => diagrams.observe(figure));
+}
