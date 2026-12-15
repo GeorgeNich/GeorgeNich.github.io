@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c1219"><meta name="description" content="Melbourne-based full-stack developer specialising in backend engineering, APIs, databases and real-time services."><title>George Nicholson — Full-stack Developer</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:url" content="https://georgenich.github.io/"><meta property="og:title" content="George Nicholson — Full-stack Developer"><meta property="og:description" content="Melbourne-based full-stack developer specialising in backend engineering, APIs, databases and real-time services."><meta property="og:image" content="https://georgenich.github.io/assets/og-image.png?v=20261210"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="George Nicholson, full-stack developer portfolio"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=experience-3"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c1219"><meta name="description" content="Melbourne-based full-stack developer specialising in backend engineering, APIs, databases and real-time services."><title>George Nicholson — Full-stack Developer</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:url" content="https://georgenich.github.io/"><meta property="og:title" content="George Nicholson — Full-stack Developer"><meta property="og:description" content="Melbourne-based full-stack developer specialising in backend engineering, APIs, databases and real-time services."><meta property="og:image" content="https://georgenich.github.io/assets/og-image.png?v=20261210"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="George Nicholson, full-stack developer portfolio"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css?v=clearlink-engineering-1"></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header><div class="nav shell"><a href="#" class="wordmark" aria-label="George Nicholson home"><span class="nav-name">George Nicholson</span><span class="nav-role">Full-stack developer</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">+</span></button><nav id="main-nav" aria-label="Main navigation"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#background">Education & skills</a><a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a></nav></div><div class="scroll-progress" aria-hidden="true"></div></header>
 <main id="main">
@@ -212,7 +212,39 @@
       </div>
       <div class="visual-toolbar"><div class="tabs" role="tablist" aria-label="Clearlink project views"><button role="tab" id="clearlink-tab-preview" aria-selected="true" aria-controls="clearlink-preview" data-panel="clearlink-preview">Application</button><button role="tab" id="clearlink-tab-architecture" aria-selected="false" aria-controls="clearlink-architecture" data-panel="clearlink-architecture" tabindex="-1">Architecture</button></div><a href="https://github.com/GeorgeNich/clearlink" target="_blank" rel="noreferrer">Explore repository <span>↗</span></a></div>
     </div>
-    <div class="clearlink-copy"><h3>Peer-to-peer group calls<br>without a calling SDK.</h3><p>I built the React/TypeScript client and a zero-dependency Node.js signalling server. Up to five people can talk and share screens over WebRTC. Chat goes through the server.</p><ul class="feature-list"><li><div><h4>Collision-free negotiation</h4><p>Deterministic offer ownership and per-peer queues avoid conflicting offers when people join at once.</p></div></li><li><div><h4>Device lifecycle</h4><p>Generation tokens stop streams returned by outdated camera and microphone requests, so capture doesn’t outlive the screen that requested it.</p></div></li><li><div><h4>Connection recovery</h4><p>Failed connections can be retried with an ICE restart, keeping room membership and device settings.</p></div></li></ul><div class="tags"><span>TypeScript</span><span>React</span><span>WebRTC</span><span>Node.js</span><span>Playwright</span></div><p class="scope">Covered by Node tests and a five-person Playwright call test; also tested across networks, including mobile data.</p></div>
+    <div class="clearlink-copy">
+      <h3>WebRTC group calls with custom signalling.</h3>
+      <div class="tags"><span>TypeScript</span><span>React</span><span>WebRTC</span><span>Node.js</span><span>Playwright</span></div>
+      <p>I developed a peer-to-peer video conferencing application using React, TypeScript and the browser’s native WebRTC APIs.</p>
+      <p>Up to five participants exchange audio, video and screen shares directly between browsers.</p>
+      <div class="clearlink-server">
+        <h4>Custom Node.js signalling server</h4>
+        <p>I built a zero-dependency Node.js server that manages rooms in memory and queues events for each participant. It uses HTTP long polling to send connection details to individual peers and broadcast chat messages within each room.</p>
+        <a href="https://github.com/GeorgeNich/clearlink/blob/329f24559689b7d0a1f10c37f296b999d79675fd/server/server.mjs" target="_blank" rel="noreferrer">View signalling server <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="engineering" id="clearlink-engineering">
+    <div>
+      <h4>Concurrent connection negotiation</h4>
+      <p>I assigned one browser in each pair to initiate negotiation and queued updates per connection. This prevents conflicting WebRTC offers when several participants join at once.</p>
+      <a href="https://github.com/GeorgeNich/clearlink/blob/329f24559689b7d0a1f10c37f296b999d79675fd/src/services/liveRoom.ts#L120-L223" target="_blank" rel="noreferrer">View negotiation code <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>Camera and microphone management</h4>
+      <p>I used generation tokens to track camera and microphone requests. If a request finishes after someone leaves the call or switches devices, the client immediately stops the outdated stream.</p>
+      <a href="https://github.com/GeorgeNich/clearlink/blob/329f24559689b7d0a1f10c37f296b999d79675fd/src/services/browserMedia.ts#L51-L85" target="_blank" rel="noreferrer">View device handling <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h4>Connection recovery</h4>
+      <p>I implemented ICE restarts so participants can retry failed connections without leaving the room or losing their camera and microphone settings.</p>
+      <a href="https://github.com/GeorgeNich/clearlink/blob/329f24559689b7d0a1f10c37f296b999d79675fd/src/services/liveRoom.ts#L265-L283" target="_blank" rel="noreferrer">View retry logic <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="project-validation">
+    <span class="label teal">VALIDATION</span>
+    <p>My five-person Playwright test checks that each browser receives video from the other four. I also tested calls across different networks, including mobile data.</p>
+    <a href="https://github.com/GeorgeNich/clearlink/blob/329f24559689b7d0a1f10c37f296b999d79675fd/tests/browser.mjs#L146-L190" target="_blank" rel="noreferrer">View call test <span aria-hidden="true">↗</span></a>
   </div>
 </article>
 </section>

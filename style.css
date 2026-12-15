@@ -777,6 +777,24 @@ body:has(.gv-dialog[open]) { overflow: hidden; }
   .gv-play span { padding-left: 8px; margin-left: 0; }
 }
 
+/* Clearlink uses the shared engineering and validation rows below the call views. */
+.clearlink-grid { margin-bottom: 32px; }
+.clearlink-copy h3 { text-wrap: balance; }
+.clearlink-copy p, .clearlink .engineering p { text-wrap: pretty; }
+.clearlink-copy > p { line-height: 1.7; }
+.clearlink-server { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.clearlink-server h4 { font-size: 16px; font-weight: 500; }
+.clearlink-server p { margin: 8px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.clearlink-server a { color: var(--teal); font-size: 13px; }
+.clearlink-server a span { margin-left: 4px; }
+.clearlink-server a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .clearlink-grid { margin-bottom: 12px; }
+  .clearlink-server h4 { font-size: 15px; }
+  .clearlink-server p { margin-bottom: 0; }
+  .clearlink-server a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
 /* Contact and footer */
 .contact-grid {
   display: grid;
